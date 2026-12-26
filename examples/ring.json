@@ -1,0 +1,24 @@
+{
+  "name": "ring",
+  "types": {
+    "corner": {
+      "mass": 1.0,
+      "ports": {
+        "east": {"position": [0.1, 0, 0], "normal": [1, 0, 0]},
+        "west": {"position": [-0.1, 0, 0], "normal": [-1, 0, 0]},
+        "north": {"position": [0, 0.1, 0], "normal": [0, 1, 0]},
+        "south": {"position": [0, -0.1, 0], "normal": [0, -1, 0]}
+      },
+      "thrusters": [
+        {"name": "lift", "position": [0, 0, 0.05], "direction": [0, 0, 1]}
+      ]
+    }
+  },
+  "modules": {"c1": "corner", "c2": "corner", "c3": "corner", "c4": "corner"},
+  "connections": [
+    {"a": "c1.east", "b": "c2.west"},
+    {"a": "c2.north", "b": "c3.south"},
+    {"a": "c1.north", "b": "c4.south"},
+    {"a": "c4.east", "b": "c3.west"}
+  ]
+}

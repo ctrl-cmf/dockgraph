@@ -1,0 +1,59 @@
+{
+  "name": "chain",
+  "types": {
+    "nose": {
+      "mass": 1.5,
+      "ports": {
+        "back": {"position": [-0.12, 0, 0], "normal": [-1, 0, 0]}
+      },
+      "thrusters": [
+        {"name": "nose_vertical", "position": [0.04, 0, 0], "direction": [0, 0, 1]}
+      ]
+    },
+    "body": {
+      "mass": 3.0,
+      "ports": {
+        "front": {"position": [0.15, 0, 0], "normal": [1, 0, 0]},
+        "back": {"position": [-0.15, 0, 0], "normal": [-1, 0, 0]},
+        "left": {"position": [0, 0.1, 0], "normal": [0, 1, 0]},
+        "right": {"position": [0, -0.1, 0], "normal": [0, -1, 0]}
+      },
+      "thrusters": [
+        {"name": "surge_left", "position": [-0.1, 0.12, 0], "direction": [1, 0, 0]},
+        {"name": "surge_right", "position": [-0.1, -0.12, 0], "direction": [1, 0, 0]}
+      ]
+    },
+    "pod": {
+      "mass": 0.8,
+      "ports": {
+        "left_mount": {"position": [0, -0.06, 0], "normal": [0, -1, 0]},
+        "right_mount": {"position": [0, 0.06, 0], "normal": [0, 1, 0]}
+      },
+      "thrusters": [
+        {"name": "pod_vertical", "position": [0, 0.02, 0], "direction": [0, 0, 1]}
+      ]
+    },
+    "tail": {
+      "mass": 1.2,
+      "ports": {
+        "front": {"position": [0.1, 0, 0], "normal": [1, 0, 0]}
+      },
+      "thrusters": [
+        {"name": "tail_sway", "position": [-0.06, 0, 0], "direction": [0, 1, 0]}
+      ]
+    }
+  },
+  "modules": {
+    "nose": "nose",
+    "body": "body",
+    "left_pod": "pod",
+    "right_pod": "pod",
+    "tail": "tail"
+  },
+  "connections": [
+    {"a": "body.front", "b": "nose.back"},
+    {"a": "body.back", "b": "tail.front"},
+    {"a": "body.left", "b": "left_pod.left_mount"},
+    {"a": "body.right", "b": "right_pod.right_mount", "roll": 180}
+  ]
+}
